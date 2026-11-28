@@ -17,7 +17,9 @@ The stories are illustrative composites of common situations in Kenyan
 health facilities, clearly labelled as such. They are not real patients.
 """
 
+import base64
 import random
+from pathlib import Path
 
 import streamlit as st
 
@@ -302,7 +304,10 @@ def _css(c):
       border-radius: 14px; padding: 24px 26px;
   }}
   .lp-note p {{ font-size: 16px; line-height: 1.7; color: {c['text']}; margin: 10px 0 0; }}
-  .lp-sign {{ margin-top: 14px; font-weight: 700; color: {c['accent']}; }}
+  .lp-sign {{ font-weight: 700; color: {c['accent']}; }}
+  .lp-signrow {{ display: flex; align-items: center; gap: 14px; margin-top: 16px; }}
+  .lp-photo {{ width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+               border: 3px solid {c['accent']}; flex-shrink: 0; }}
 
   /* Stories */
   .lp-story {{ display: flex; flex-direction: column; }}
@@ -336,6 +341,15 @@ def _cards(items):
         f'<div class="lp-card"><h3>{t(title)}</h3><p>{t(text)}</p></div>'
         for title, text in items
     )
+
+
+def _founder_photo():
+    """The founder's photo as an inline image (assets/founder.jpg), or nothing if missing."""
+    path = Path(__file__).parent / "assets" / "founder.jpg"
+    if not path.exists():
+        return ""
+    data = base64.b64encode(path.read_bytes()).decode()
+    return f'<img class="lp-photo" src="data:image/jpeg;base64,{data}" alt="Jesse Kigo Ndirangu">'
 
 
 def _enter_button(label_key, key):
@@ -411,7 +425,7 @@ def render(theme):
     <div class="lp-label">{t("in_why_label")}</div>
     <h2>{t("in_why_title")}</h2>
     <p>{t("in_why_body")}</p>
-    <div class="lp-sign">{t("in_why_sign")}</div>
+    <div class="lp-signrow">{_founder_photo()}<div class="lp-sign">{t("in_why_sign")}</div></div>
   </div></div>
 
   <div class="lp-section">
