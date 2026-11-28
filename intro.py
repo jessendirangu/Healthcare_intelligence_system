@@ -140,22 +140,34 @@ i18n.register({
         "sw": "Ujumbe kutoka kwa mwanzilishi",
     },
     "in_why_body": {
-        "en": "As a registered nurse working in emergency, triage and outpatient clinics in Kenya, "
-              "I met too many patients whose first sign of high blood pressure was a stroke, "
-              "heart failure or kidney damage. Most had never had their blood pressure measured. "
-              "Others had been diagnosed but stopped their medicine because they felt well.<br><br>"
-              "High blood pressure is easy to measure and cheap to treat. What is missing is "
-              "awareness and follow-up. I built this platform so that people can know their "
-              "numbers, understand what they mean in their own language, and reach care before "
-              "it becomes an emergency.",
-        "sw": "Kama muuguzi aliyesajiliwa nikifanya kazi katika huduma za dharura, upimaji wa awali "
-              "(triage) na kliniki za wagonjwa wa nje nchini Kenya, nilikutana na wagonjwa wengi "
-              "ambao dalili yao ya kwanza ya shinikizo la juu la damu ilikuwa kiharusi, moyo "
-              "kushindwa kufanya kazi au figo kuharibika. Wengi hawakuwahi kupimwa shinikizo la damu. "
-              "Wengine waligunduliwa lakini wakaacha dawa kwa sababu walijisikia vizuri.<br><br>"
-              "Shinikizo la juu la damu ni rahisi kupima na ni nafuu kutibu. Kinachokosekana ni "
-              "ufahamu na ufuatiliaji. Nimetengeneza jukwaa hili ili watu wajue vipimo vyao, "
-              "waelewe maana yake kwa lugha yao, na wafikie huduma kabla ya dharura.",
+        "en": "I trained as a community health nurse at Kenya Medical Training College. Even as a "
+              "student, I kept meeting patients with high blood pressure who had no idea they had "
+              "it. Later, working in triage, emergency and outpatient clinics, I saw the same thing "
+              "again and again. People found out late, when it was already chronic.<br><br>"
+              "It isn't just what I saw. Kenya's 2015 national survey found that about one in four "
+              "adults had high blood pressure, and only about one in six of them knew.<br><br>"
+              "Then it happened to me. I walked into a clinic, checked my blood pressure and got "
+              "144/84. I checked four times. The top number stayed above 140. One day of readings "
+              "isn't a diagnosis, so now I'm checking at home with this platform, the way I'd "
+              "advise any patient.<br><br>"
+              "High blood pressure is easy to miss, but it's easy to measure and cheap to treat. "
+              "What people need is a reason to check, help understanding their numbers, and someone "
+              "to follow up. That's what I'm building, in English and in Kiswahili.",
+        "sw": "Nilisomea uuguzi wa afya ya jamii katika Chuo cha Mafunzo ya Matibabu Kenya (KMTC). "
+              "Hata nikiwa mwanafunzi, nilikutana mara kwa mara na wagonjwa wenye shinikizo la juu "
+              "la damu ambao hawakujua wanalo. Baadaye, nikifanya kazi katika triage, dharura na "
+              "kliniki za wagonjwa wa nje, niliona jambo hilo hilo tena na tena. Watu waligundua "
+              "kuchelewa, likiwa tayari ugonjwa sugu.<br><br>"
+              "Si mimi tu niliyeona hivyo. Utafiti wa kitaifa wa Kenya wa mwaka 2015 ulionyesha "
+              "kwamba takriban mtu mzima mmoja kati ya wanne alikuwa na shinikizo la juu la damu, "
+              "na ni takriban mmoja tu kati ya sita wao aliyejua.<br><br>"
+              "Kisha ikanitokea mimi. Niliingia kliniki, nikapima shinikizo la damu, nikapata "
+              "144/84. Nilipima mara nne. Namba ya juu ilibaki zaidi ya 140. Vipimo vya siku moja "
+              "si utambuzi, kwa hiyo sasa ninapima nyumbani kwa kutumia jukwaa hili, kama "
+              "ninavyomshauri mgonjwa yeyote.<br><br>"
+              "Shinikizo la juu la damu ni rahisi kulikosa, lakini ni rahisi kupima na ni nafuu "
+              "kutibu. Watu wanahitaji sababu ya kupima, msaada wa kuelewa vipimo vyao, na mtu wa "
+              "kuwafuatilia. Hicho ndicho ninachojenga, kwa Kiingereza na kwa Kiswahili.",
     },
     "in_why_sign": {
         "en": "Jesse Kigo Ndirangu, RN · Founder",
