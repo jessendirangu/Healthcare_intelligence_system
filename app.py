@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 
@@ -20,6 +21,7 @@ import health_education
 import home
 import i18n
 import intro
+import logo
 import measure
 import tracker
 from i18n import t
@@ -220,9 +222,11 @@ def vital_alerts(vitals, age):
 # Page setup and styling
 # ---------------------------------------------------------------
 
+ASSETS = Path(__file__).parent / "assets"
+
 st.set_page_config(
     page_title="Healthcare Intelligence System",
-    page_icon="🏥",
+    page_icon=str(ASSETS / "favicon.png"),
     layout="wide",
 )
 
@@ -256,7 +260,10 @@ if not st.session_state.get("entered"):
 now = i18n.local_now()
 today = f"{i18n.long_date(now)} · {now:%H:%M}"
 
-st.sidebar.markdown("### 🏥 Healthcare Intelligence")
+# Logo at the top of the sidebar (white lettering on dark themes)
+_dark = theme["bg"].lstrip("#")[:1] in "0123"
+st.logo(str(ASSETS / ("logo_wide_dark.png" if _dark else "logo_wide.png")),
+        icon_image=str(ASSETS / "logo.png"), size="large")
 
 st.html(f"""
 <div style="display:flex; justify-content:space-between; align-items:center;
@@ -265,9 +272,7 @@ st.html(f"""
             border-top:4px solid {theme['accent']}; border-radius:12px;
             font-family:sans-serif;">
   <div style="display:flex; align-items:center; gap:14px;">
-    <div style="width:46px; height:46px; border-radius:10px; background:{theme['accent']};
-                display:flex; align-items:center; justify-content:center;
-                color:#fff; font-size:22px; font-weight:700;">H</div>
+    {logo.mark(46)}
     <div>
       <div style="font-size:22px; font-weight:700; color:{theme['text']};">
         Healthcare Intelligence System</div>
@@ -307,7 +312,7 @@ if not auth.require_login():
     footer()
     st.stop()
 auth.sidebar_account()
-st.sidebar.button("👤 " + t("page_account"), on_click=home.go, args=("page_account",), width="stretch")
+st.sidebar.button(t("page_account"), icon=":material/person:", on_click=home.go, args=("page_account",), width="stretch")
 auth.touch()          # any page run caused by the user counts as activity
 auth.idle_watch()     # signs out after 5 minutes without activity
 
@@ -340,7 +345,7 @@ if page == "page_account":
 
 if page == "page_tracker":
     st.divider()
-    tracker.render(current_email)
+    tracker.render(current_email, name=st.session_state.user.get("name", ""))
     footer()
     st.stop()
 

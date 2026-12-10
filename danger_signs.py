@@ -19,6 +19,7 @@ It never diagnoses. When unsure, it always advises going to a facility.
 import streamlit as st
 
 import demo
+import referral
 import i18n
 from i18n import t
 
@@ -301,4 +302,10 @@ def render():
         st.markdown(f"**{t('ds_first_aid')}**")
         st.markdown(t(rules["first_aid"]))
         st.info(t("ds_numbers"))
+        user = st.session_state.get("user") or {}
+        referral.download_button(
+            "danger", user.get("name", "") if group in ("adult", "pregnant") else "",
+            f"{t('ds_g_' + group)}: {t('ds_' + level + '_title')}",
+            signs=reasons, urgency=t("ds_" + level + "_title"), key="ref_danger",
+        )
     st.caption(t("ds_note"))

@@ -330,7 +330,8 @@ def _visit(chp, hh, mem, readings):
 
     st.caption(t("chp_tools"))
     st.divider()
-    tracker.render(owner, show_header=False)
+    member_name = people.loc[people["id"] == member, "name"].iloc[0]
+    tracker.render(owner, show_header=False, name=member_name)
 
 
 def _follow_up(chp, hh, mem, refs, readings):

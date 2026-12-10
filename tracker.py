@@ -20,6 +20,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import bp_week
 import demo
 import i18n
 from i18n import t
@@ -544,8 +545,9 @@ def _history(df, owner):
             st.rerun()
 
 
-def render(owner, show_header=True):
-    """The full tracker for one owner: a signed-in user, or a household member ("member:<id>")."""
+def render(owner, show_header=True, name=None):
+    """The full tracker for one owner: a signed-in user, or a household member ("member:<id>").
+    name is printed on the referral note (left blank if not given)."""
     if show_header:
         st.header(t("tr_title"))
         st.write(t("tr_intro"))
@@ -569,6 +571,9 @@ def render(owner, show_header=True):
     with st.expander(t("tr_howto")):
         demo.show("bp")
         st.markdown(t("tr_howto_body"))
+
+    st.divider()
+    bp_week.render(df, name)
 
     st.divider()
     if df.empty:

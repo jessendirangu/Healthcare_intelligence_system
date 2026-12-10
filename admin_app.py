@@ -7,6 +7,7 @@ Only emails listed in ADMIN_EMAILS (in secrets) can get in.
 """
 
 import re
+from pathlib import Path
 from collections import Counter
 
 import pandas as pd
@@ -17,7 +18,8 @@ import chp_store
 from storage import load_patients, load_readings
 from tracker import bp_category, readings_frame
 
-st.set_page_config(page_title="HIS Admin", page_icon="📊", layout="wide")
+st.set_page_config(page_title="HIS Admin",
+                   page_icon=str(Path(__file__).parent / "assets" / "favicon.png"), layout="wide")
 
 ACCENT = "#2F7D6D"
 AGE_ORDER = ["Children/Adolescents", "Adults", "Older Adults"]
