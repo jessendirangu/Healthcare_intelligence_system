@@ -20,6 +20,7 @@ import streamlit as st
 
 import demo
 import referral
+import share
 import i18n
 from i18n import t
 
@@ -308,4 +309,6 @@ def render():
             f"{t('ds_g_' + group)}: {t('ds_' + level + '_title')}",
             signs=reasons, urgency=t("ds_" + level + "_title"), key="ref_danger",
         )
+    share.whatsapp_button(t("sh_danger", result=t("ds_" + level + "_title").capitalize(),
+                            url=share.APP_URL))
     st.caption(t("ds_note"))

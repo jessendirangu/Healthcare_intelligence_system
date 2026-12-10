@@ -24,7 +24,7 @@ PAGES = {
     "page_tracker": ("monitor_heart", 3), "page_habits": ("self_improvement", 3),
     "page_ai": ("insights", 4),
     "page_chp": ("diversity_3", 5), "page_dashboard": ("assignment_ind", 5),
-    "page_account": ("person", 0),
+    "page_account": ("person", 0), "page_about": ("info", 0),
 }
 
 i18n.register({

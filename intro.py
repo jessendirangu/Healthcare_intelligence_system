@@ -15,6 +15,7 @@ from pathlib import Path
 
 import streamlit as st
 
+import about
 import i18n
 from i18n import t
 
@@ -280,4 +281,8 @@ def render(theme):
   <div style="height:22px"></div>
 </div>""")
     _enter_button("in_enter_bottom", "enter_bottom")
+    _, middle, _ = st.columns([1, 3, 1])
+    with middle:
+        with st.expander(t("ab_intro_expander")):
+            about.render(compact=True)
     st.caption(t("in_caption"))

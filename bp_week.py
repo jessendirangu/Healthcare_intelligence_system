@@ -22,6 +22,7 @@ import streamlit as st
 
 import i18n
 import referral
+import share
 from i18n import t
 
 MIN_DAYS = 4          # days with readings, including the first (ignored) day
@@ -196,6 +197,7 @@ def render(df, owner_name):
                   if week["level"] in ("high", "very_high") else t("wk_reason_review"))
     st.caption(t("wk_urgent"))
 
+    share.whatsapp_button(t("sh_week", url=share.APP_URL))
     if not df.empty:
         referral.download_button(
             "bp", owner_name, reason, readings=df,

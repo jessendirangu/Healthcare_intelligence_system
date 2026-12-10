@@ -14,6 +14,7 @@ import streamlit as st
 
 import demo
 import i18n
+import share
 from health_education_sw import DISEASES_SW
 from i18n import t
 
@@ -501,6 +502,7 @@ def _detailed_guides(patients):
 
     st.error(f"**{t('he_urgent')}** {info['urgent']}")
     st.markdown(t("he_read_more", link=info["link"]))
+    share.whatsapp_button(t("sh_guide", name=info["name"], url=share.APP_URL))
 
 
 def render(patients=None, who_search=None, who_definition=None):

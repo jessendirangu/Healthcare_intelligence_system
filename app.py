@@ -12,6 +12,7 @@ import danger_signs
 import risk_check
 import risk_pages
 from storage import delete_my_patients, load_patients, next_patient_id, save_patient
+import about
 import account
 import auth
 import chp
@@ -23,6 +24,7 @@ import i18n
 import intro
 import logo
 import measure
+import share
 import tracker
 from i18n import t
 from themes import THEMES, theme_css
@@ -313,6 +315,8 @@ if not auth.require_login():
     st.stop()
 auth.sidebar_account()
 st.sidebar.button(t("page_account"), icon=":material/person:", on_click=home.go, args=("page_account",), width="stretch")
+st.sidebar.button(t("page_about"), icon=":material/info:", on_click=home.go, args=("page_about",), width="stretch")
+share.whatsapp_button(share.app_message(), sidebar=True)
 auth.touch()          # any page run caused by the user counts as activity
 auth.idle_watch()     # signs out after 5 minutes without activity
 
@@ -336,6 +340,12 @@ if page == "home":
     st.stop()
 
 home.back_bar(page)
+
+if page == "page_about":
+    st.divider()
+    about.render()
+    footer()
+    st.stop()
 
 if page == "page_account":
     st.divider()
